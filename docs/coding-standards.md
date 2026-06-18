@@ -8,6 +8,14 @@ Follow the official [WordPress Coding Standards](https://developer.wordpress.org
   ```bash
   phpcs --standard=WordPress path/to/your/code
   ```
+- **Guard every PHP file against direct access.** Every `.php` file (themes, plugins, `inc/` includes, templates) must bail out at the top if WordPress is not loaded, so the file cannot be executed directly by hitting its URL. Use this exact multi-line form (WordPress-spaced, single quotes):
+  ```php
+  // Exit if accessed directly.
+  if ( ! defined( 'ABSPATH' ) ) {
+      exit;
+  }
+  ```
+  This applies even to files that only declare a class or functions. Do not use the condensed one-liner `if ( ! defined( 'ABSPATH' ) ) { exit; }`.
 - **Escape all output:** `esc_html()`, `esc_attr()`, `esc_url()`, `wp_kses_post()`, etc.
 - **Sanitize and validate all input:** `sanitize_text_field()`, `absint()`, `intval()`, etc.
 - **Use nonces and capability checks** for every form, AJAX handler, and settings action.
@@ -40,6 +48,7 @@ Accessibility is part of the WordPress coding standards, not an extra. Target [W
 
 ## Security checklist
 
+- **Guard every PHP file** with the `ABSPATH` check (see PHP above) so no file can be executed directly.
 - **Never trust user input** - sanitize, validate, and escape, every time.
 - Use [nonces](https://developer.wordpress.org/plugins/security/nonces/) for all forms and AJAX endpoints.
 - Perform **capability checks** before any sensitive operation.
