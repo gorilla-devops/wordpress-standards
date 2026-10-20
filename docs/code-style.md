@@ -83,6 +83,48 @@ $enable_variable_name = false; // Comment here
 $enable_long_variable_name = true;   // Different spacing
 ```
 
+## wp-config.php: key constants
+
+All licence keys, API keys and tokens go in **one block**, directly above the
+`/* That's all, stop editing! */` line. Never scatter them through the file.
+
+- One docblock header: `License key constants`.
+- One short `//` label per key: the plugin or service name only. No sentences, ticket numbers or dates.
+- A blank line after each key. Keys that belong together (a site key and its secret) stay together.
+- WordPress spacing: `define( 'NAME', 'value' );`.
+- A block a plugin writes itself keeps its own markers and spacing (e.g. Really Simple Security's
+  `//Begin ... //END` lines): move it into the block whole, never edit its lines.
+
+```php
+/**
+ * License key constants
+ */
+//Begin Really Simple Security key
+define('RSSSL_KEY', '...');
+//END Really Simple Security key
+
+// Perfmatters
+define( 'PERFMATTERS_LICENSE_KEY', '...' );
+
+// WPML
+define( 'OTGS_INSTALLER_SITE_KEY_WPML', '...' );
+
+// Cloudflare Turnstile
+define( 'CF_TURNSTILE_SITE_KEY', '...' );
+define( 'CF_TURNSTILE_SECRET_KEY', '...' );
+
+/* That's all, stop editing! Happy publishing. */
+```
+
+Not this:
+
+```php
+// Perfmatters licence key as a constant: survives staging/live syncs and backup restores (OST #974737, 2026-10-19)
+define( 'PERFMATTERS_LICENSE_KEY', '...' );
+```
+
+Before editing, back up the file outside the web root; after editing, run `php -l` on it and load the site.
+
 ## CSS comments
 
 ```css
